@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be'ain Mizrahit</title>
+<meta name="description" content="Be'ain Mizrahit (בעין מזרחית) – an Israeli ensemble reimagining Mizrahi and Sephardic piyutim through contemporary arrangements.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, devotional, celebratory – a community hall on a festival night.
+IDEA: the band's own EPK poster – navy night, cut-paper zellige ornaments in the corners.
+PICTURE: hero = the two logos (Hebrew + English) framed by ornaments; photos sit in arched "windows".
+COLOUR and TYPE: navy #26486f dominant, cream #fffdf5 ink, apricot #eba56a accent, tile blue #8fb3c9; Frank Ruhl Libre (Hebrew + Latin).
+LAYOUT: centered poster hero, then bands: about, the ensemble, watch, shows, Libi B'Mizrach, contact.
+*/
+:root{--navy:#26486f;--deep:#1c3656;--cream:#fffdf5;--apricot:#eba56a;--tile:#8fb3c9;--soft:rgba(255,253,245,.78);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--navy);color:var(--cream);font:17px/1.65 "Frank Ruhl Libre",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px);position:relative}
+.wrap{max-width:1140px;margin:0 auto}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:900;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+:focus-visible{outline:3px solid var(--apricot);outline-offset:3px;border-radius:4px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(28,54,86,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,253,245,.12)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);max-width:none}
+nav .brand img{height:30px;width:auto}
+nav .links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav .links a:hover,nav .links a.on{background:rgba(255,253,245,.12)}
+.lang{border:1.5px solid var(--apricot);background:none;color:var(--cream);font:700 15px "Frank Ruhl Libre",serif;padding:8px 14px;border-radius:999px;min-height:44px;cursor:pointer}
+@media(max-width:760px){nav .links a:not(.keep){display:none}}
+
+/* hero */
+.hero{min-height:min(88vh,820px);display:grid;place-items:center;text-align:center;padding:clamp(90px,12vw,150px) max(5vw,18px) clamp(60px,8vw,100px);position:relative;isolation:isolate}
+.orn{position:absolute;width:clamp(120px,24vw,330px);z-index:-1;pointer-events:none}
+.orn.tl{top:0;left:0}.orn.tr{top:0;right:0;transform:scaleX(-1)}
+.orn.bl{bottom:0;left:0;transform:scaleY(-1)}.orn.br{bottom:0;right:0;transform:scale(-1,-1)}
+.hero .he{width:min(440px,62vw);margin:0 auto 8px;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35))}
+.hero .en{width:min(980px,90vw);margin:0 auto;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.35))}
+.hero .tag{font-size:clamp(18px,2.2vw,24px);margin:28px auto 30px;max-width:34ch;color:var(--soft)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid var(--apricot)}
+.btn.solid{background:var(--apricot);color:var(--deep)}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;flex:none}
+@media(prefers-reduced-motion:no-preference){.hero .en,.hero .he,.hero .tag,.hero .cta{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.hero .en{animation-delay:.12s}.hero .tag{animation-delay:.3s}.hero .cta{animation-delay:.42s}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.arch{border-radius:999px 999px 14px 14px;overflow:hidden;border:6px solid var(--cream);box-shadow:0 0 0 2px var(--apricot),14px 14px 0 var(--deep);aspect-ratio:4/5}
+.arch img{width:100%;height:100%;object-fit:cover}
+.lead{font-size:clamp(19px,2vw,22px)}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.about .arch{max-width:360px;order:-1;margin-inline:auto;width:100%}}
+
+/* ensemble */
+.ens{background:var(--deep)}
+.members{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
+.members li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(255,253,245,.18)}
+.members b{font-size:21px;font-weight:700}
+.members span{color:var(--tile);text-align:end}
+
+/* watch */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:28px}
+.vid{text-decoration:none;display:block}
+.vid .frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;border:2px solid rgba(255,253,245,.2);background:#000}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover img{transform:scale(1.04)}
+.vid .play{position:absolute;inset:auto auto 12px 12px;width:52px;height:52px;border-radius:50%;background:var(--cream);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+[dir=rtl] .vid .play{inset:auto 12px 12px auto}
+.vid .play svg{width:20px;height:20px;fill:var(--navy);margin-inline-start:3px}
+.vid h3{margin-top:12px}
+.vid small{color:var(--tile);font-size:15px}
+
+/* shows */
+.shows{background:var(--cream);color:var(--deep)}
+.shows h2{color:var(--navy)}
+.showlist{list-style:none;margin:24px 0 0;padding:0}
+.showlist li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1.5px solid rgba(38,72,111,.18)}
+.date{font-weight:900;font-size:30px;line-height:1;color:var(--navy);white-space:nowrap}
+.date small{display:block;font-size:15px;font-weight:500;margin-top:4px;color:#5a6f88}
+.showlist .btn{color:var(--deep);border-color:var(--navy);min-height:44px;padding:8px 18px;font-size:16px}
+.empty{border:2px dashed rgba(38,72,111,.35);border-radius:16px;padding:28px;max-width:640px}
+.empty p{margin:0 0 16px}
+@media(max-width:600px){.showlist li{grid-template-columns:1fr;gap:6px}}
+
+/* libi page */
+.libi .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cover{border-radius:6px;box-shadow:16px 16px 0 var(--deep),0 0 0 2px var(--apricot);width:100%}
+.badge{display:inline-block;background:var(--apricot);color:var(--deep);font-weight:700;font-size:15px;padding:4px 14px;border-radius:999px;margin-bottom:14px}
+.streams{display:flex;flex-direction:column;gap:12px;margin-top:22px;max-width:420px}
+.stream{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:14px;background:rgba(255,253,245,.08);border:1.5px solid rgba(255,253,245,.2);text-decoration:none;font-weight:700;min-height:56px}
+.stream:hover{background:rgba(255,253,245,.15)}
+.stream{height:64px}.stream i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}.stream svg{width:22px;height:22px}
+.stream small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.back{display:inline-flex;min-height:44px;align-items:center;margin-bottom:20px;color:var(--tile)}
+@media(max-width:760px){.libi .wrap{grid-template-columns:1fr}.cover{max-width:320px}}
+
+/* contact */
+.contact{text-align:center;overflow:hidden;isolation:isolate;padding-block:clamp(90px,12vw,150px)}
+.contact .orn{width:clamp(90px,15vw,200px)}
+.contact p{margin-inline:auto}
+.contact .cta{margin-top:26px}
+.contact .plain{margin-top:18px;color:var(--soft);font-size:16px}
+footer{background:var(--deep);text-align:center;padding:28px 18px;font-size:15px;color:var(--soft)}
+.social{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,253,245,.3)}
+.social a{color:var(--cream)}.social svg{width:20px;height:20px;fill:currentColor}
+
+[hidden]{display:none!important}
+[dir=rtl] .orn.tl{left:auto;right:0;transform:scaleX(-1)}[dir=rtl] .orn.tr{right:auto;left:0;transform:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top" aria-label="Be'ain Mizrahit – home"><img src="assets/logo-he.png" alt="בעין מזרחית"></a>
+  <div class="links">
+    <a href="#about" data-t="navAbout">About</a>
+    <a href="#watch" data-t="navWatch">Watch</a>
+    <a href="#shows" data-t="navShows">Shows</a>
+    <a href="#libi-bmizrach" data-t="navLibi">Libi B'Mizrach</a>
+    <a href="#contact" class="keep" data-t="navContact">Contact</a>
+  </div>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">עברית</button>
+</div></nav>
+
+<main id="home">
+<header class="hero" id="top">
+  <img class="orn tl" src="assets/ornament.png" alt=""><img class="orn tr" src="assets/ornament.png" alt="">
+  <img class="orn bl" src="assets/ornament.png" alt=""><img class="orn br" src="assets/ornament.png" alt="">
+  <div>
+    <img class="he" src="assets/logo-he.png" alt="בעין מזרחית">
+    <h1 style="margin:0"><img class="en" src="assets/logo-en.png" alt="Be'ain Mizrahit"></h1>
+    <p class="tag" data-t="tag">Mizrahi and Sephardic piyutim, reimagined for the concert stage.</p>
+    <div class="cta">
+      <a class="btn solid" href="#contact" data-t="ctaBook">Book the ensemble</a>
+      <a class="btn" href="#watch" data-t="ctaWatch">Watch us live</a>
+    </div>
+  </div>
+</header>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2 data-t="aboutH">Prayer, brought to the stage</h2>
+    <p class="lead" data-t="about1">Be'ain Mizrahit (בעין מזרחית) is an Israeli ensemble that reimagines Mizrahi and Sephardic piyutim – Jewish liturgical songs – through contemporary arrangements.</p>
+    <p data-t="about2">Vocal harmonies run through a sound shaped by oud, kamanche, guitar, keyboards, bass and percussion. Founded in 2022 and rooted in Israel's Reform movement, the group brings the music of communal prayer to the concert stage.</p>
+    <p data-t="about3">In 2024, the ensemble contributed recordings of classic piyutim to the third volume of Libi B'Mizrach.</p>
+  </div>
+  <div class="arch"><img src="assets/photo-piyut.jpg" alt="Be'ain Mizrahit performing on stage" data-ta="photoAlt"></div>
+</div></section>
+
+<section class="band ens" id="ensemble"><div class="wrap">
+  <h2 data-t="ensH">The ensemble</h2>
+  <ul class="members" id="members"></ul>
+</div></section>
+
+<section class="band" id="watch"><div class="wrap">
+  <h2 data-t="watchH">Watch us live</h2>
+  <div class="vids" id="vids"></div>
+</div></section>
+
+<section class="band shows" id="shows"><div class="wrap">
+  <h2 data-t="showsH">Upcoming shows</h2>
+  <ul class="showlist" id="showlist"></ul>
+  <div class="empty" id="noshows" hidden>
+    <p data-t="noShows">No public dates announced right now. We perform at synagogues, communities, festivals and private events – get in touch to bring us to yours.</p>
+    <a class="btn solid" href="#contact" data-t="ctaBook">Book the ensemble</a>
+  </div>
+</div></section>
+</main>
+
+<main id="libi-page" hidden>
+<section class="band libi"><div class="wrap">
+  <img class="cover" src="assets/album-cover.jpg" alt="Libi B'Mizrach Volume III album cover">
+  <div>
+    <a class="back" href="#top" data-t="back">← Back to home</a><br>
+    <span class="badge" data-t="avail">Available now</span>
+    <h2 data-t="libiH">Libi B'Mizrach – Volume III</h2>
+    <p class="lead" data-t="libiSub">Music of Progressive Israeli T'filah</p>
+    <p data-t="libiP">A curated collection of Middle Eastern melodies, sacred prayers and soulful Israeli liturgical songs, published by Transcontinental Music Publications. Be'ain Mizrahit recorded classic piyutim for this volume.</p>
+    <div class="streams" id="streams"></div>
+  </div>
+</div></section>
+</main>
+
+<section class="band contact" id="contact">
+  <img class="orn tl" src="assets/ornament.png" alt=""><img class="orn br" src="assets/ornament.png" alt="">
+  <div class="wrap">
+    <h2 data-t="contactH">Bring Be'ain Mizrahit to your community</h2>
+    <p data-t="contactP">Concerts, holidays, festivals, Shabbat services and private events, in Israel and abroad. Write to us and we'll get back to you.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://wa.me/972523969563" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-t="wa">WhatsApp</span></a>
+      <a class="btn" href="mailto:duvidke@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-t="mail">Email us</span></a>
+    </div>
+    <p class="plain"><bdi>duvidke@gmail.com</bdi> &nbsp;|&nbsp; <bdi>+972 52-396-9563</bdi></p>
+  </div>
+</section>
+
+<footer>
+  <div class="social" id="social"></div>
+  <div>© <span id="yr"></span> Be'ain Mizrahit · בעין מזרחית</div>
+</footer>
+
+<script>
+{
+/* ===== EDIT HERE ===== */
+// Google Sheet "בעין מזרחית – הופעות לאתר" (File → Share → Publish to web → CSV). Columns: A date (dd/mm/yyyy), B venue, C city, D link
+const SHOWS_CSV_URL = "";
+const SOCIAL = { instagram: "https://www.instagram.com/beain_mizrahit/", facebook: "https://www.facebook.com/share/1DX8Hf13Ri/", youtube: "https://www.youtube.com/@beainmizrahit" };
+const MEMBERS = [
+  ["Rabbi David Azoulay","Lead vocals","הרב דוד אזולאי","שירה ראשית"],
+  ["Gal Adir Stern","Guitar, vocals","גל אדיר שטרן","גיטרה, שירה"],
+  ["Shani Milo","Keyboards, vocals","שני מילוא","קלידים, שירה"],
+  ["Alon Marom","Percussion","אלון מרום","כלי הקשה"],
+  ["Noya Kislanski","Bass, vocals","נויה קיסלנסקי","בס, שירה"],
+  ["Yuval Iluz","Oud, kamanche","יובל אילוז","עוד, כמנצ'ה"]
+];
+const VIDEOS = [
+  {t:"Original Piyut",h:"פיוט מקורי",img:"assets/photo-piyut.jpg",url:"https://drive.google.com/file/d/1P4zq41mPjf0D0FlopUfsGWmIV_CKqYSB/view?usp=sharing"},
+  {t:"Al Ahavatecha",h:"על אהבתך",img:"assets/photo-ahavatecha.jpg",url:"https://drive.google.com/file/d/1iPVXHxBWEEmxizNCiRQQS5Gk9U5mSdh6/view?usp=drive_link"},
+  {t:"Bishvil Yael",h:"בשביל יעל",img:"assets/photo-yael.jpg",url:"https://www.youtube.com/watch?v=iGCq5ju9rPc&list=PL1r5e8UhZdWZ5DA3s80X0ueUuSCKYQJvX"}
+];
+const STREAMS = [
+  {n:"Spotify",stroke:1,url:"https://open.spotify.com/playlist/4CJKgYt7GFQ6KCJRPdwZiE",c:"#1db954",d:"M5.5 9.2c4.3-1.3 9.2-.9 13 1.2M6.3 12.6c3.6-1 7.6-.6 10.7 1.1M7.2 15.8c2.9-.7 5.9-.4 8.3.9"},
+  {n:"Apple Music",url:"https://music.apple.com/il/playlist/libi-bmizrah-beain-mizrahit/pl.u-JPAZb2NuL1r64vo",c:"#fa5770",d:"M16 3v11.5a3 3 0 1 1-2-2.8V7.3l-6 1.4v7.8a3 3 0 1 1-2-2.8V6.6L16 3Z",sub:"lossless"}
+];
+/* ===================== */
+
+const T = {
+ en:{navAbout:"About",navWatch:"Watch",navShows:"Shows",navLibi:"Libi B'Mizrach",navContact:"Contact",
+  tag:"Mizrahi and Sephardic piyutim, reimagined for the concert stage.",ctaBook:"Book the ensemble",ctaWatch:"Watch us live",
+  aboutH:"Prayer, brought to the stage",
+  about1:"Be'ain Mizrahit (בעין מזרחית) is an Israeli ensemble that reimagines Mizrahi and Sephardic piyutim – Jewish liturgical songs – through contemporary arrangements.",
+  about2:"Vocal harmonies run through a sound shaped by oud, kamanche, guitar, keyboards, bass and percussion. Founded in 2022 and rooted in Israel's Reform movement, the group brings the music of communal prayer to the concert stage.",
+  about3:"In 2024, the ensemble contributed recordings of classic piyutim to the third volume of Libi B'Mizrach.",
+  ensH:"The ensemble",watchH:"Watch us live",showsH:"Upcoming shows",
+  noShows:"No public dates announced right now. We perform at synagogues, communities, festivals and private events – get in touch to bring us to yours.",
+  tickets:"Details",back:"← Back to home",avail:"Available now",libiH:"Libi B'Mizrach – Volume III",libiSub:"Music of Progressive Israeli T'filah",
+  libiP:"A curated collection of Middle Eastern melodies, sacred prayers and soulful Israeli liturgical songs, published by Transcontinental Music Publications. Be'ain Mizrahit recorded classic piyutim for this volume.",
+  listen:"Listen on ",lossless:"Lossless audio",watchOn:"Watch",libiCard:"Libi B'Mizrach, Vol. III",libiCardSub:"Listen to the album",
+  contactH:"Bring Be'ain Mizrahit to your community",
+  contactP:"Concerts, holidays, festivals, Shabbat services and private events, in Israel and abroad. Write to us and we'll get back to you.",
+  wa:"WhatsApp",mail:"Email us",photoAlt:"Be'ain Mizrahit performing on stage",lang:"עברית"},
+ he:{navAbout:"עלינו",navWatch:"צפו בנו",navShows:"הופעות",navLibi:"לבי במזרח",navContact:"צרו קשר",
+  tag:"פיוטים מזרחיים וספרדיים בעיבודים חדשים, מבית הכנסת אל במת הקונצרטים.",ctaBook:"להזמנת ההרכב",ctaWatch:"צפו בנו בהופעה",
+  aboutH:"תפילה שעולה על הבמה",
+  about1:"בעין מזרחית הוא הרכב ישראלי שמעניק פרשנות חדשה לפיוטים מזרחיים וספרדיים – שירת הקודש היהודית – בעיבודים עכשוויים.",
+  about2:"הרמוניות קוליות נשזרות בצליל שנבנה מעוד, כמנצ'ה, גיטרה, קלידים, בס וכלי הקשה. ההרכב נוסד ב־2022, צמח מתוך התנועה הרפורמית בישראל, ומביא את מוזיקת התפילה הקהילתית אל במת הקונצרטים.",
+  about3:"ב־2024 הקליט ההרכב פיוטים קלאסיים לכרך השלישי של האוסף \"לבי במזרח\".",
+  ensH:"חברי ההרכב",watchH:"צפו בנו בהופעה",showsH:"הופעות קרובות",
+  noShows:"כרגע אין הופעות פתוחות לקהל. אנחנו מופיעים בבתי כנסת, בקהילות, בפסטיבלים ובאירועים פרטיים – דברו איתנו כדי להביא אותנו אליכם.",
+  tickets:"פרטים",back:"→ חזרה לעמוד הבית",avail:"זמין עכשיו",libiH:"לבי במזרח – כרך III",libiSub:"מוזיקה של התפילה הישראלית המתקדמת",
+  libiP:"אוסף של לחנים מזרחיים, תפילות ושירי קודש ישראליים מלאי נשמה, בהוצאת Transcontinental Music Publications. בעין מזרחית הקליטו לכרך הזה פיוטים קלאסיים.",
+  listen:"להאזנה ב־",lossless:"איכות סאונד מלאה",watchOn:"לצפייה",libiCard:"לבי במזרח, כרך III",libiCardSub:"להאזנה לאלבום",
+  contactH:"הביאו את בעין מזרחית לקהילה שלכם",
+  contactP:"קונצרטים, חגים, פסטיבלים, תפילות שבת ואירועים פרטיים, בארץ ובחו\"ל. כתבו לנו ונחזור אליכם.",
+  wa:"וואטסאפ",mail:"שלחו מייל",photoAlt:"בעין מזרחית בהופעה",lang:"English"}
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : "";
+let lang = "en";
+try { lang = localStorage.getItem("bm-lang") || (navigator.language||"").startsWith("he") && "he" || "en"; } catch(e) {}
+let shows = [];
+const ICONS = {
+ instagram:'<svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+ facebook:'<svg viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1v2.4H8v3.2h2.6V22H14V11.7h2.6l.4-3.2Z"/></svg>',
+ youtube:'<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3-5.8 3Z"/></svg>'
+};
+const play = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
+
+function render(){
+  const t = T[lang], he = lang === "he";
+  document.documentElement.lang = lang; document.documentElement.dir = he ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => { if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll("[data-ta]").forEach(el => el.alt = t[el.dataset.ta]);
+  document.getElementById("lang").textContent = t.lang;
+  document.getElementById("members").innerHTML = MEMBERS.map(m => `<li><b>${esc(he?m[2]:m[0])}</b><span>${esc(he?m[3]:m[1])}</span></li>`).join("");
+  const vids = VIDEOS.map(v => `<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="frame"><img src="${v.img}" alt="" >${play}</div><h3>${esc(he?v.h:v.t)}</h3><small>${t.watchOn}</small></a>`);
+  vids.splice(1,0,`<a class="vid" href="#libi-bmizrach"><div class="frame"><img src="assets/album-cover.jpg" alt="" >${play}</div><h3>${t.libiCard}</h3><small>${t.libiCardSub}</small></a>`);
+  document.getElementById("vids").innerHTML = vids.join("");
+  document.getElementById("streams").innerHTML = STREAMS.map(s => `<a class="stream" href="${esc(s.url)}" target="_blank" rel="noopener"><i style="background:${s.c}"><svg viewBox="0 0 24 24" fill="${s.stroke?"none":"#fff"}" stroke="${s.stroke?"#fff":"none"}" stroke-width="2.2" stroke-linecap="round"><path d="${s.d}"/></svg></i><span>${t.listen}${esc(s.n)}</span></a>`).join("");
+  document.getElementById("social").innerHTML = Object.entries(SOCIAL).filter(([,u]) => safeUrl(u)).map(([k,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join("");
+  renderShows();
+}
+function renderShows(){
+  const t = T[lang], today = new Date().toISOString().slice(0,10);
+  const up = shows.filter(s => s.date >= today).sort((a,b) => a.date.localeCompare(b.date));
+  const fmt = (d,o) => new Date(d+"T12:00:00").toLocaleDateString(lang==="he"?"he-IL":"en-GB", o);
+  document.getElementById("showlist").innerHTML = up.map(s => `<li><div class="date">${esc(fmt(s.date,{day:"numeric",month:"short"}))}<small>${esc(fmt(s.date,{weekday:"short",year:"numeric"}))}</small></div><div><h3>${esc(s.venue)}</h3><div>${esc(s.city)}</div></div>${safeUrl(s.link)?`<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">${t.tickets}</a>`:"<span></span>"}</li>`).join("");
+  document.getElementById("noshows").hidden = up.length > 0;
+}
+function parseCSV(txt){
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < txt.length; i++){ const c = txt[i];
+    if (q){ if (c === '"' && txt[i+1] === '"'){ f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === ","){ row.push(f); f = ""; }
+    else if (c === "\n"){ row.push(f); rows.push(row); row = []; f = ""; } else if (c !== "\r") f += c; }
+  if (f || row.length){ row.push(f); rows.push(row); }
+  rows.shift();
+  const iso = v => { v = (v||"").trim(); let m;
+    if (m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)) return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+    if (m = v.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})$/)) return `${m[3].length==2?"20"+m[3]:m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+    return ""; };
+  return rows.map(r => ({date: iso(r[0]), venue: (r[1]||"").trim(), city: (r[2]||"").trim(), link: (r[3]||"").trim()})).filter(r => r.date && r.venue);
+}
+function route(){
+  const libi = location.hash === "#libi-bmizrach";
+  document.getElementById("home").hidden = libi;
+  document.getElementById("libi-page").hidden = !libi;
+  if (libi) window.scrollTo(0,0);
+}
+document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "he" : "en"; try{localStorage.setItem("bm-lang",lang)}catch(e){} render(); });
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+  if (a.getAttribute("href") !== "#libi-bmizrach" && !document.getElementById("home").hidden) return;
+  if (a.getAttribute("href") !== "#libi-bmizrach"){ document.getElementById("home").hidden = false; document.getElementById("libi-page").hidden = true; }
+}));
+window.addEventListener("hashchange", route);
+document.getElementById("yr").textContent = new Date().getFullYear();
+render(); route();
+if (SHOWS_CSV_URL) fetch(SHOWS_CSV_URL).then(r => r.text()).then(txt => { shows = parseCSV(txt); renderShows(); }).catch(() => {});
+}
+</script>
+</body>
+</html>
